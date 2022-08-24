@@ -1,0 +1,25 @@
+plugins {
+    id 'java'
+    id 'org.graalvm.buildtools.native' version '0.9.13'
+}
+
+dependencies {
+    implementation project(':micrometer-core')
+    implementation project(':micrometer-observation')
+    implementation project(':micrometer-registry-prometheus')
+
+    implementation('ch.qos.logback:logback-classic')
+    implementation('org.slf4j:slf4j-api')
+}
+
+graalvmNative {
+    binaries {
+        main {
+            javaLauncher = javaToolchains.launcherFor {
+                languageVersion = JavaLanguageVersion.of(17)
+                vendor = JvmVendorSpec.matching("GraalVM Community")
+            }
+            mainClass = 'io.micrometer.samples.nativeimage.NativeSample'
+        }
+    }
+}
